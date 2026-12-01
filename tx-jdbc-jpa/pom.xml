@@ -18,7 +18,7 @@
     <description>Java SE + CDI ecommerce example: one transaction mixing the fluent JdbcClient (catalog stock) and an EntityManager (orders) via the JPA transaction manager.</description>
 
     <properties>
-        <hibernate.version>7.4.14.Final</hibernate.version>
+        <hibernate.version>7.4.17.Final</hibernate.version>
     </properties>
 
     <dependencies>
