@@ -18,7 +18,7 @@
     <description>Java SE + CDI ecommerce example: an EntityManager inside a JpaTransactionManager-managed transaction over Hibernate and H2.</description>
 
     <properties>
-        <hibernate.version>7.4.14.Final</hibernate.version>
+        <hibernate.version>7.4.17.Final</hibernate.version>
     </properties>
 
     <dependencies>
