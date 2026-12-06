@@ -94,12 +94,13 @@ the `arq-liberty-managed` profile, which unpacks the runtime and starts it throu
 ./mvnw -pl mail-jakartaee -Parq-liberty-managed verify
 ```
 
-Open Liberty takes the PostgreSQL pool from `server.xml`: a library in the shared resource
-directory, `<dataSource jndiName="java:app/MyDS">`, and one `properties.postgresql` element. That
-is the same shape as the starter boilerplate and the Open Liberty JDBC docs. The JMS queue and the
-mail session are also declared there, at `java:comp/jms/orders` and `java:app/mail/mySession`.
-`@DataSourceDefinition`, `@JMSDestinationDefinition` and `@MailSessionDefinition` stay in the
-sources for GlassFish and WildFly.
+Open Liberty does not list the test archives as `webApplication` elements. Arquillian copies
+them into `dropins` after startup, which is the same layout as the starter boilerplate. The
+PostgreSQL driver is a shared library with id `global`, so `@DataSourceDefinition` can bind
+`java:app/MyDS`. A server `dataSource` cannot use a `jndiName` that starts with `java:`. The JMS
+queue and the mail session are declared in their own `server.xml` files, at `java:comp/jms/orders`
+and `java:app/mail/mySession`. `@DataSourceDefinition`, `@JMSDestinationDefinition` and
+`@MailSessionDefinition` stay in the sources for GlassFish and WildFly.
 
 Run the profile with `clean` (`mvn clean verify -Parq-liberty-managed`): the managed container
 deploys into `target/wlp/usr/servers/defaultServer/dropins`, and a WAR left behind by an aborted run

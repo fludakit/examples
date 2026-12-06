@@ -31,40 +31,19 @@
 
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
 
-    <!-- Data source
-         Same shape as the starter boilerplate and the Open Liberty PostgreSQL example:
-         https://openliberty.io/docs/latest/relational-database-connections-JDBC.html
-         The library lives in ${shared.resource.dir}. One properties.postgresql element
-         holds the host, database, and credentials. jndiName is the lookup string, which
-         is java:app/MyDS on GlassFish and WildFly via @DataSourceDefinition.
-         The boilerplate omits jndiName and sets id="DefaultDataSource" because that
-         application uses java:comp/DefaultDataSource.
-         J2CA8022E: a @DataSourceDefinition class is loaded from a shared library
-         referenced by the application, not from the test archive. -->
-    <library id="postgresqlJDBCLib">
+    <!-- PostgreSQL driver
+         The starter boilerplate (hantsy/jakartaee11-starter-boilerplate) does not declare
+         test webApplication elements. Arquillian copies each archive into dropins after
+         the server has started, so a webApplication for that path is recorded missing
+         (CWWKZ0014W) and then blocks the real deployment (CWWKZ0013E).
+         @DataSourceDefinition still binds java:app/MyDS, the same name GlassFish and
+         WildFly use. A server dataSource cannot take a jndiName that starts with java:
+         (J2CA8011E). Liberty loads that data source class from the shared library whose
+         id is global when the application has no classloader of its own:
+         https://openliberty.io/docs/latest/class-loader-library-config.html
+         The profile copies the driver into ${shared.resource.dir}. -->
+    <library id="global">
         <fileset dir="${shared.resource.dir}" includes="postgresql*.jar"/>
     </library>
-
-    <dataSource id="MyDS" jndiName="java:app/MyDS">
-        <jdbcDriver libraryRef="postgresqlJDBCLib"/>
-        <properties.postgresql serverName="localhost"
-                                portNumber="5432"
-                                databaseName="testdb"
-                                user="testuser"
-                                password="testpassword"/>
-    </dataSource>
-
-    <webApplication location="dropins/test-datasource.war">
-        <classloader commonLibraryRef="postgresqlJDBCLib"/>
-    </webApplication>
-    <webApplication location="dropins/test-jdbc-client.war">
-        <classloader commonLibraryRef="postgresqlJDBCLib"/>
-    </webApplication>
-    <webApplication location="dropins/test-jdbcclient-injection.war">
-        <classloader commonLibraryRef="postgresqlJDBCLib"/>
-    </webApplication>
-    <webApplication location="dropins/test-sqlinit.war">
-        <classloader commonLibraryRef="postgresqlJDBCLib"/>
-    </webApplication>
 
 </server>

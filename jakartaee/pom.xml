@@ -374,10 +374,10 @@
                                 </configuration>
                             </execution>
                             <execution>
-                                <!-- Copies the PostgreSQL driver into ${shared.resource.dir}, the
-                                     directory the Liberty dataSource library fileset uses. -->
+                                <!-- After the runtime is unpacked, so the global library fileset
+                                     sees the driver in ${shared.resource.dir}. -->
                                 <id>copy-postgresql-driver</id>
-                                <phase>process-test-resources</phase>
+                                <phase>pre-integration-test</phase>
                                 <goals>
                                     <goal>copy</goal>
                                 </goals>
