@@ -374,8 +374,9 @@
                                 </configuration>
                             </execution>
                             <execution>
-                                <!-- Makes the PostgreSQL driver available to the server, the
-                                     server.xml declares it as a shared library. -->
+                                <!-- Copies the PostgreSQL driver into the global shared library
+                                     directory. Dropins applications pick that directory up without a
+                                     classloader element, which is what @DataSourceDefinition needs. -->
                                 <id>copy-postgresql-driver</id>
                                 <phase>process-test-resources</phase>
                                 <goals>
@@ -391,7 +392,7 @@
                                             <overWrite>true</overWrite>
                                         </artifactItem>
                                     </artifactItems>
-                                    <outputDirectory>${project.build.directory}/wlp/usr/shared/resources</outputDirectory>
+                                    <outputDirectory>${project.build.directory}/wlp/usr/shared/lib/global</outputDirectory>
                                 </configuration>
                             </execution>
                         </executions>
