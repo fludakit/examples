@@ -79,7 +79,7 @@
 
         <!-- Jakarta EE / MicroProfile -->
         <jakartaee-api.version>11.0.0</jakartaee-api.version>
-        <microprofile.version>7.1</microprofile.version>
+        <microprofile.version>7.2</microprofile.version>
         <jakarta-data.version>1.0.2</jakarta-data.version>
 
         <!-- Testing -->
@@ -89,7 +89,7 @@
         <h2.version>2.5.252</h2.version>
         <postgresql.version>42.7.15</postgresql.version>
         <weld-junit5.version>5.0.3.Final</weld-junit5.version>
-        <smallrye-config.version>4.2.2</smallrye-config.version>
+        <smallrye-config.version>4.3.0</smallrye-config.version>
         <hikaricp.version>7.1.0</hikaricp.version>
 
         <!-- JMS providers -->
@@ -98,7 +98,7 @@
 
         <!-- Servlet container and CDI -->
         <tomcat.version>11.0.29</tomcat.version>
-        <weld.version>6.0.3.Final</weld.version>
+        <weld.version>7.0.0.Final</weld.version>
 
         <!-- Databases -->
         <mariadb.version>4.0.0</mariadb.version>
@@ -109,14 +109,14 @@
         <shrinkwrap-resolver-bom.version>3.3.7</shrinkwrap-resolver-bom.version>
         <arquillian-glassfish.version>7.1.1</arquillian-glassfish.version>
         <arquillian-tomcat.version>1.2.5.Final</arquillian-tomcat.version>
-        <glassfish.version>8.0.4</glassfish.version>
-        <wildfly.version>41.0.1.Final</wildfly.version>
+        <glassfish.version>8.0.5</glassfish.version>
+        <wildfly.version>42.0.1.Final</wildfly.version>
         <wildfly-arquillian.version>6.0.0.Alpha1</wildfly-arquillian.version>
 
         <!-- OpenLiberty server -->
         <!-- Since 26.0.0.4 beta Open Liberty supports Jakarta EE 11.
         See: https://openliberty.io/blog/2026/04/07/26.0.0.4-beta.html -->
-        <liberty.runtime.version>26.0.0.11-beta</liberty.runtime.version>
+        <liberty.runtime.version>26.0.0.12-beta</liberty.runtime.version>
         <liberty.runtime.groupId>io.openliberty.beta</liberty.runtime.groupId>
         <arquillian-liberty-jakarta.version>3.0.0</arquillian-liberty-jakarta.version>
         <!-- The name of the Open Liberty server, it matches the serverName of the
@@ -126,7 +126,7 @@
         <!-- Tooling -->
         <cargo-maven3-plugin.version>1.10.30</cargo-maven3-plugin.version>
         <yasson.version>3.0.5</yasson.version>
-        <wildfly-maven-plugin.version>6.2.0.Final</wildfly-maven-plugin.version>
+        <wildfly-maven-plugin.version>6.2.1.Final</wildfly-maven-plugin.version>
     </properties>
 
     <dependencyManagement>

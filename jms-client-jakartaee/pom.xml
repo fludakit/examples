@@ -23,7 +23,7 @@
         <skip.integration.tests>true</skip.integration.tests>
         <!-- the server versions this example is verified against -->
         <glassfish.version>8.0.5</glassfish.version>
-        <wildfly.version>42.0.0.Final</wildfly.version>
+        <wildfly.version>42.0.1.Final</wildfly.version>
     </properties>
 
     <dependencies>
