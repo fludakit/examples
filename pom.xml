@@ -113,7 +113,7 @@
         <wildfly-arquillian.version>6.0.0.Alpha1</wildfly-arquillian.version>
 
         <!-- Tooling -->
-        <cargo-maven3-plugin.version>1.10.29</cargo-maven3-plugin.version>
+        <cargo-maven3-plugin.version>1.10.30</cargo-maven3-plugin.version>
         <yasson.version>3.0.5</yasson.version>
         <wildfly-maven-plugin.version>6.2.0.Final</wildfly-maven-plugin.version>
     </properties>
