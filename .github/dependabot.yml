@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 10
+    # Weld is locked: the library is not verified against Weld 7 yet, so no
+    # version update is proposed until the CDI line is validated.
+    ignore:
+      - dependency-name: "org.jboss.weld.se:weld-se-core"
+      - dependency-name: "org.jboss.weld.servlet:weld-servlet-core"
 
   - package-ecosystem: "github-actions"
     directory: "/"
