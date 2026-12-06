@@ -32,23 +32,18 @@
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
 
     <!-- Data source
-         Open Liberty does not support the portable @DataSourceDefinition annotation for an
-         application scoped data source, the data source is declared here instead. The JDBC
-         driver is copied into the shared resource directory by the arq-liberty-managed profile,
-         the application looks the data source up as jdbc/MyDS, see LibertyDataSourceProducer.
-         A data source accepts a single properties element, so the database target and the
-         credentials are attributes of the same properties.postgresql element. -->
-    <library id="postgresqlJDBCLib">
+         The tests declare the PostgreSQL data source with @DataSourceDefinition
+         (name = "java:app/MyDS"), the same annotation GlassFish and WildFly use.
+         Open Liberty loads that data source class from a server library, not from the
+         application archive (https://github.com/OpenLiberty/open-liberty/issues/15824).
+         The arq-liberty-managed profile copies the driver into the shared resource directory.
+         java:app is an application namespace, so the annotation binds java:app/MyDS and the
+         server does not declare a second data source under that name. -->
+    <library id="postgresqlJDBCLib" apiTypeVisibility="+third-party">
         <fileset dir="${shared.resource.dir}" includes="postgresql*.jar"/>
     </library>
 
-    <dataSource id="MyDS" jndiName="jdbc/MyDS">
-        <jdbcDriver libraryRef="postgresqlJDBCLib" className="org.postgresql.Driver"/>
-        <properties.postgresql serverName="localhost"
-                                portNumber="5432"
-                                databaseName="testdb"
-                                user="testuser"
-                                password="testpassword"/>
-    </dataSource>
+    <jdbcDriver id="postgresqlDriver" libraryRef="postgresqlJDBCLib"
+                javax.sql.XADataSource="org.postgresql.xa.PGXADataSource"/>
 
 </server>

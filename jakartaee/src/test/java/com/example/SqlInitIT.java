@@ -37,7 +37,7 @@ public class SqlInitIT {
                 .asFile();
         WebArchive archive = ShrinkWrap.create(WebArchive.class, "test-sqlinit.war")
                 .addAsLibraries(libs)
-                .addClasses(DataSources.producer(),
+                .addClasses(DataSourceProducer.class,
                         Engineer.class)
                 .addAsResource("db/migration/V1__create_engineers.sql")
                 .addAsResource("db/migration/V2__data_seeds.sql")

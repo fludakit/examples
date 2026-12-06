@@ -94,11 +94,12 @@ the `arq-liberty-managed` profile, which unpacks the runtime and starts it throu
 ./mvnw -pl mail-jakartaee -Parq-liberty-managed verify
 ```
 
-Open Liberty does not support the portable `@DataSourceDefinition` annotation for an application
-scoped data source, so the data source, the JMS queue and the mail session are declared in the
-server configuration instead: `src/test/arq-liberty-managed/server.xml` of each module. The test
-sources pick the matching producer through `DataSources.producer()` and `MailSetups.setup()`, so the
-GlassFish and WildFly profiles keep using the annotations.
+The tests keep the same `@DataSourceDefinition`, `@JMSDestinationDefinition` and
+`@MailSessionDefinition` annotations on every container. `src/test/arq-liberty-managed/server.xml`
+only supplies what those annotations need on Open Liberty: the PostgreSQL driver as a server
+library (Liberty loads a `@DataSourceDefinition` class from there), the embedded `orders` queue
+whose name matches the annotation, and the default JMS connection factory. The application lookup
+names stay `java:app/MyDS`, `java:comp/jms/orders` and `java:app/mail/mySession`.
 
 Run the profile with `clean` (`mvn clean verify -Parq-liberty-managed`): the managed container
 deploys into `target/wlp/usr/servers/defaultServer/dropins`, and a WAR left behind by an aborted run

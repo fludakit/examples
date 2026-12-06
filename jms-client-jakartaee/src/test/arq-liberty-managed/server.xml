@@ -28,14 +28,22 @@
 
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
 
-    <!-- JMS destination
-         The built-in messaging engine (messagingServer-3.0, part of jakartaee-11.0) hosts the
-         'orders' queue. The application binds that queue to java:comp/jms/orders with the
-         portable @JMSDestinationDefinition annotation, the declarations below make the
-         physical queue available on the server before the application is deployed. -->
+    <!-- JMS
+         Same shape as the embedded messaging configuration in
+         hantsy/jakartaee11-starter-boilerplate. The physical queue name matches
+         @JMSDestinationDefinition.destinationName ("orders"). That annotation, which
+         GlassFish and WildFly also process, binds the queue at java:comp/jms/orders,
+         the name OrderService looks up.
+         A java:comp name is not a valid jndiName: Open Liberty creates
+         java:comp/DefaultJMSConnectionFactory when the connection factory id is
+         DefaultJMSConnectionFactory and jndiName is omitted. -->
     <messagingEngine>
         <queue id="orders"/>
     </messagingEngine>
+
+    <jmsConnectionFactory id="DefaultJMSConnectionFactory">
+        <properties.wasJms/>
+    </jmsConnectionFactory>
 
     <jmsQueue id="orders" jndiName="jms/orders">
         <properties.wasJms queueName="orders"/>

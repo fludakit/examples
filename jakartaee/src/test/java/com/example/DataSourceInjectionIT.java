@@ -33,7 +33,7 @@ public class DataSourceInjectionIT {
                 .asFile();
         WebArchive archive = ShrinkWrap.create(WebArchive.class, "test-datasource.war")
                 .addAsLibraries(libs)
-                .addClasses(DataSources.producer())
+                .addClasses(DataSourceProducer.class)
                 .addAsWebInfResource(EmptyAsset.INSTANCE, "beans.xml");
         LOGGER.log(Level.INFO, "deployment archive: {0}", archive.toString(true));
         return archive;

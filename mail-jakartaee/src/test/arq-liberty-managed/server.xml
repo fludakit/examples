@@ -28,24 +28,11 @@
 
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
 
-    <!-- Mail session
-         The mail session is declared by the server and the application looks it up as
-         mail/mySession, see LibertyMailSetup. GlassFish and WildFly use the portable
-         @MailSessionDefinition annotation of MailSetup instead. The host and the port point to
-         the mailpit container that runs next to the server. -->
-    <mailSession id="mySession"
-                 jndiName="mail/mySession"
-                 mailSessionID="mySession"
-                 description="FluDa mail example session"
-                 host="localhost"
-                 from="noreply@example.com"
-                 user="noreply@example.com"
-                 password=""
-                 transportProtocol="smtp"
-                 storeProtocol="imap">
-        <property name="mail.smtp.port" value="1025"/>
-        <property name="mail.smtp.starttls.enable" value="false"/>
-        <property name="mail.smtp.auth" value="false"/>
-    </mailSession>
+    <!-- Mail
+         MailSetup declares the session with @MailSessionDefinition
+         (name = "java:app/mail/mySession"), the same annotation GlassFish and WildFly use.
+         jakartaee-11.0 includes mail-2.1, which registers that java:app name. A server
+         mailSession jndiName is a global name (java:comp/env/mail/... maps to the short
+         name after java:comp/env), so it would not satisfy @Resource(lookup = "java:app/mail/mySession"). -->
 
 </server>
