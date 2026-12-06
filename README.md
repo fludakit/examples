@@ -94,12 +94,12 @@ the `arq-liberty-managed` profile, which unpacks the runtime and starts it throu
 ./mvnw -pl mail-jakartaee -Parq-liberty-managed verify
 ```
 
-The tests keep `@DataSourceDefinition`, `@JMSDestinationDefinition` and `@MailSessionDefinition`.
-Open Liberty registers `@DataSourceDefinition`, and it loads `org.postgresql.xa.PGXADataSource`
-from the global shared library in `jakartaee` `server.xml`, not from the test archive. The JMS
-queue and the mail session are declared in `server.xml` at the same lookup names the annotations
-use on GlassFish and WildFly: `java:comp/jms/orders` and `java:app/mail/mySession`. The data source
-name stays `java:app/MyDS`.
+Open Liberty takes the PostgreSQL pool from `server.xml`: a library in the shared resource
+directory, `<dataSource jndiName="java:app/MyDS">`, and one `properties.postgresql` element. That
+is the same shape as the starter boilerplate and the Open Liberty JDBC docs. The JMS queue and the
+mail session are also declared there, at `java:comp/jms/orders` and `java:app/mail/mySession`.
+`@DataSourceDefinition`, `@JMSDestinationDefinition` and `@MailSessionDefinition` stay in the
+sources for GlassFish and WildFly.
 
 Run the profile with `clean` (`mvn clean verify -Parq-liberty-managed`): the managed container
 deploys into `target/wlp/usr/servers/defaultServer/dropins`, and a WAR left behind by an aborted run

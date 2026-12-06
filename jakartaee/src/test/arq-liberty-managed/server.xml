@@ -32,15 +32,39 @@
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
 
     <!-- Data source
-         The tests declare java:app/MyDS with @DataSourceDefinition, the same annotation
-         GlassFish and WildFly use. Open Liberty registers that definition, then requires
-         the JDBC class to come from a shared library rather than from the application
-         archive (J2CA8022E). The library id "global" is on the class path of every
-         dropins application that has no classloader element of its own. The profile
-         copies the driver into the shared resource directory. A server dataSource at
-         the same JNDI name would be a second binding. -->
-    <library id="global">
-        <fileset dir="${shared.config.dir}/lib/global" includes="postgresql*.jar"/>
+         Same shape as the starter boilerplate and the Open Liberty PostgreSQL example:
+         https://openliberty.io/docs/latest/relational-database-connections-JDBC.html
+         The library lives in ${shared.resource.dir}. One properties.postgresql element
+         holds the host, database, and credentials. jndiName is the lookup string, which
+         is java:app/MyDS on GlassFish and WildFly via @DataSourceDefinition.
+         The boilerplate omits jndiName and sets id="DefaultDataSource" because that
+         application uses java:comp/DefaultDataSource.
+         J2CA8022E: a @DataSourceDefinition class is loaded from a shared library
+         referenced by the application, not from the test archive. -->
+    <library id="postgresqlJDBCLib">
+        <fileset dir="${shared.resource.dir}" includes="postgresql*.jar"/>
     </library>
+
+    <dataSource id="MyDS" jndiName="java:app/MyDS">
+        <jdbcDriver libraryRef="postgresqlJDBCLib"/>
+        <properties.postgresql serverName="localhost"
+                                portNumber="5432"
+                                databaseName="testdb"
+                                user="testuser"
+                                password="testpassword"/>
+    </dataSource>
+
+    <webApplication location="dropins/test-datasource.war">
+        <classloader commonLibraryRef="postgresqlJDBCLib"/>
+    </webApplication>
+    <webApplication location="dropins/test-jdbc-client.war">
+        <classloader commonLibraryRef="postgresqlJDBCLib"/>
+    </webApplication>
+    <webApplication location="dropins/test-jdbcclient-injection.war">
+        <classloader commonLibraryRef="postgresqlJDBCLib"/>
+    </webApplication>
+    <webApplication location="dropins/test-sqlinit.war">
+        <classloader commonLibraryRef="postgresqlJDBCLib"/>
+    </webApplication>
 
 </server>

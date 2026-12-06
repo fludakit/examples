@@ -374,9 +374,8 @@
                                 </configuration>
                             </execution>
                             <execution>
-                                <!-- Copies the PostgreSQL driver into the global shared library
-                                     directory. Dropins applications pick that directory up without a
-                                     classloader element, which is what @DataSourceDefinition needs. -->
+                                <!-- Copies the PostgreSQL driver into ${shared.resource.dir}, the
+                                     directory the Liberty dataSource library fileset uses. -->
                                 <id>copy-postgresql-driver</id>
                                 <phase>process-test-resources</phase>
                                 <goals>
@@ -392,7 +391,7 @@
                                             <overWrite>true</overWrite>
                                         </artifactItem>
                                     </artifactItems>
-                                    <outputDirectory>${project.build.directory}/wlp/usr/shared/lib/global</outputDirectory>
+                                    <outputDirectory>${project.build.directory}/wlp/usr/shared/resources</outputDirectory>
                                 </configuration>
                             </execution>
                         </executions>
