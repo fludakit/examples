@@ -1,0 +1,35 @@
+name: JMS Client Artemis
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'jms-client-artemis/**'
+      - '.github/workflows/jms-client-artemis.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'jms-client-artemis/**'
+      - '.github/workflows/jms-client-artemis.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: jms-client-artemis
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+          server-id: "github-fludakit"
+      # Testcontainers starts an Artemis broker (Docker is available on the runner).
+      - name: Run jms-client-artemis tests
+        run: mvn -B -ntp -pl jms-client-artemis verify
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,35 @@
+name: JMS Client Vanilla
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'jms-client-vanilla/**'
+      - '.github/workflows/jms-client-vanilla.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'jms-client-vanilla/**'
+      - '.github/workflows/jms-client-vanilla.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: jms-client-vanilla
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+          server-id: "github-fludakit"
+      # Testcontainers starts an Artemis broker (Docker is available on the runner).
+      - name: Run jms-client-vanilla tests
+        run: mvn -B -ntp -pl jms-client-vanilla verify
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
