@@ -35,15 +35,20 @@
          Open Liberty does not support the portable @DataSourceDefinition annotation for an
          application scoped data source, the data source is declared here instead. The JDBC
          driver is copied into the shared resource directory by the arq-liberty-managed profile,
-         the application looks the data source up as jdbc/MyDS, see LibertyDataSourceProducer. -->
+         the application looks the data source up as jdbc/MyDS, see LibertyDataSourceProducer.
+         A data source accepts a single properties element, so the database target and the
+         credentials are attributes of the same properties.postgresql element. -->
     <library id="postgresqlJDBCLib">
         <fileset dir="${shared.resource.dir}" includes="postgresql*.jar"/>
     </library>
 
     <dataSource id="MyDS" jndiName="jdbc/MyDS">
         <jdbcDriver libraryRef="postgresqlJDBCLib" className="org.postgresql.Driver"/>
-        <properties.postgresql serverName="localhost" portNumber="5432" databaseName="testdb"/>
-        <properties.postgresql user="testuser" password="testpassword"/>
+        <properties.postgresql serverName="localhost"
+                                portNumber="5432"
+                                databaseName="testdb"
+                                user="testuser"
+                                password="testpassword"/>
     </dataSource>
 
 </server>
