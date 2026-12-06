@@ -1,29 +1,23 @@
 # FluDa Examples
 
-[![Vanilla](https://github.com/fludakit/examples/actions/workflows/vanilla.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/vanilla.yml)
-[![Java SE](https://github.com/fludakit/examples/actions/workflows/javase.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/javase.yml)
-[![Servlet](https://github.com/fludakit/examples/actions/workflows/servlet.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/servlet.yml)
-[![Jakarta EE](https://github.com/fludakit/examples/actions/workflows/jakartaee.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jakartaee.yml)
-[![SQL Init](https://github.com/fludakit/examples/actions/workflows/sql-init.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/sql-init.yml)
-
 Runnable examples for the FluDa clients.
 
 ## Overview
 
-| Example              | Packaging | Modules + Database          | Demonstrates                                                                                                                    |
-|----------------------|-----------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| [`vanilla`](vanilla) | jar       | core, H2                    | The core `JdbcClient` with no CDI, backed by an in-memory H2 `DataSource`.                                                      |
-| [`javase`](javase)   | jar       | core/cdi, H2                | The core + CDI modules, bootstrapped with Weld SE from a `main()` method.                                                       |
-| [`servlet`](servlet) | war       | core/cdi, MariaDB           | The core + CDI modules in a Servlet container (Tomcat 11), with the `DataSource` provided via JNDI from `META-INF/context.xml`. |
-| [`jakartaee`](jakartaee) | war       | core/cdi/config, PostgreSQL | The core + CDI modules behind a JAX-RS resource on GlassFish / WildFly, backed by PostgreSQL.                                   |
-| [`sql-init`](sql-init) | jar       | sql-init, H2, S3            | SQL migration initialization with custom version strategy and S3 resource resolver.                                             |
-| [`data`](data)       | jar       | data, H2                    | Annotation-driven repositories: CRUD, `@Find`/`@By`, cursored paging, and the `JdbcClient` escape hatch. No query-by-method-name. |
-| [`data-qbn`](data-qbn) | jar     | data + qbn, H2              | Finders derived from the method name (`Contains`, `Like`, offset paging) beside a hand-written `JdbcClient` query.             |
-| [`data-aggregate`](data-aggregate) | jar | data, H2                | A CV aggregate: embedded address, cascaded entity collections, an element collection, and a company association.               |
-| [`jms-client-vanilla`](jms-client-vanilla) | jar | jms core, Artemis     | The core `JmsClient` with no CDI, sending and receiving a serializable payload on ActiveMQ Artemis.                              |
-| [`jms-client-artemis`](jms-client-artemis) | jar | jms core/cdi/config, Artemis | CDI + MicroProfile Config in Java SE: the `fluda.jms.artemis.*` section builds the factory, the client is injected.       |
-| [`jms-client-qpid`](jms-client-qpid) | jar       | jms core/cdi/config, Qpid (AMQP 1.0) | The same application code over AMQP 1.0, configured with `fluda.jms.qpid.*` instead.                                  |
-| [`jms-client-jakartaee`](jms-client-jakartaee) | war | jms core/cdi, GlassFish / WildFly broker | The CDI-injected `JmsClient` on a Jakarta EE server: a container-managed `JMSContext`, a `@JMSDestinationDefinition` queue and an Arquillian test on GlassFish 8 / WildFly 42. |
+| Example | Description | Build Status |
+|---------|-------------|--------------|
+| [`vanilla`](vanilla) | jar. Core module, H2. The core `JdbcClient` with no CDI, backed by an in-memory H2 `DataSource`. | [![Vanilla](https://github.com/fludakit/examples/actions/workflows/vanilla.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/vanilla.yml) |
+| [`javase`](javase) | jar. Core and CDI modules, H2. Bootstrapped with Weld SE from a `main()` method. | [![Java SE](https://github.com/fludakit/examples/actions/workflows/javase.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/javase.yml) |
+| [`servlet`](servlet) | war. Core and CDI modules, MariaDB. Runs in a Servlet container (Tomcat 11), with the `DataSource` provided via JNDI from `META-INF/context.xml`. | [![Servlet](https://github.com/fludakit/examples/actions/workflows/servlet.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/servlet.yml) |
+| [`jakartaee`](jakartaee) | war. Core, CDI, and config modules, PostgreSQL. The core and CDI modules behind a JAX-RS resource on GlassFish, WildFly, and Open Liberty. | [![Jakarta EE](https://github.com/fludakit/examples/actions/workflows/jakartaee.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jakartaee.yml) |
+| [`sql-init`](sql-init) | jar. sql-init module, H2, S3. SQL migration initialization with a custom version strategy and an S3 resource resolver. | [![SQL Init](https://github.com/fludakit/examples/actions/workflows/sql-init.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/sql-init.yml) |
+| [`data`](data) | jar. Data module, H2. Annotation-driven repositories: CRUD, `@Find`/`@By`, cursored paging, and the `JdbcClient` escape hatch. No query-by-method-name. | [![Data](https://github.com/fludakit/examples/actions/workflows/data.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/data.yml) |
+| [`data-qbn`](data-qbn) | jar. Data and qbn modules, H2. Finders derived from the method name (`Contains`, `Like`, offset paging) beside a hand-written `JdbcClient` query. | [![Data QBN](https://github.com/fludakit/examples/actions/workflows/data-qbn.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/data-qbn.yml) |
+| [`data-aggregate`](data-aggregate) | jar. Data module, H2. A CV aggregate: embedded address, cascaded entity collections, an element collection, and a company association. | [![Data Aggregate](https://github.com/fludakit/examples/actions/workflows/data-aggregate.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/data-aggregate.yml) |
+| [`jms-client-vanilla`](jms-client-vanilla) | jar. JMS core module, Artemis. The core `JmsClient` with no CDI, sending and receiving a serializable payload on ActiveMQ Artemis. | [![JMS Client Java SE](https://github.com/fludakit/examples/actions/workflows/jms-client-se.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jms-client-se.yml) |
+| [`jms-client-artemis`](jms-client-artemis) | jar. JMS core, CDI, and config modules, Artemis. CDI and MicroProfile Config in Java SE: the `fluda.jms.artemis.*` section builds the factory, and the client is injected. | [![JMS Client Java SE](https://github.com/fludakit/examples/actions/workflows/jms-client-se.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jms-client-se.yml) |
+| [`jms-client-qpid`](jms-client-qpid) | jar. JMS core, CDI, and config modules, Qpid (AMQP 1.0). The same application code over AMQP 1.0, configured with `fluda.jms.qpid.*`. | [![JMS Client Java SE](https://github.com/fludakit/examples/actions/workflows/jms-client-se.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jms-client-se.yml) |
+| [`jms-client-jakartaee`](jms-client-jakartaee) | war. JMS core and CDI modules, GlassFish / WildFly broker. The CDI-injected `JmsClient` on a Jakarta EE server: a container-managed `JMSContext`, a `@JMSDestinationDefinition` queue, and an Arquillian test on GlassFish 8, WildFly 42, and Open Liberty. | [![JMS Client Jakarta EE](https://github.com/fludakit/examples/actions/workflows/jms-client-jakartaee.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jms-client-jakartaee.yml) |
 
 The three `jms-client-*` examples need a running broker: the tests start one with Testcontainers
 (Docker required), and the `main()` classes default to `tcp://localhost:61616` (Artemis) or

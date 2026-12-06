@@ -74,6 +74,7 @@
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
         <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+        <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <maven-war-plugin.version>3.5.1</maven-war-plugin.version>
 
         <!-- Jakarta EE / MicroProfile -->
@@ -111,6 +112,16 @@
         <glassfish.version>8.0.4</glassfish.version>
         <wildfly.version>41.0.1.Final</wildfly.version>
         <wildfly-arquillian.version>6.0.0.Alpha1</wildfly-arquillian.version>
+
+        <!-- OpenLiberty server -->
+        <!-- Since 26.0.0.4 beta Open Liberty supports Jakarta EE 11.
+        See: https://openliberty.io/blog/2026/04/07/26.0.0.4-beta.html -->
+        <liberty.runtime.version>26.0.0.11-beta</liberty.runtime.version>
+        <liberty.runtime.groupId>io.openliberty.beta</liberty.runtime.groupId>
+        <arquillian-liberty-jakarta.version>3.0.0</arquillian-liberty-jakarta.version>
+        <!-- The name of the Open Liberty server, it matches the serverName of the
+             arquillian.xml descriptor. -->
+        <liberty.server.name>defaultServer</liberty.server.name>
 
         <!-- Tooling -->
         <cargo-maven3-plugin.version>1.10.30</cargo-maven3-plugin.version>
@@ -422,11 +433,20 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-failsafe-plugin</artifactId>
                     <version>${maven-failsafe-plugin.version}</version>
+                    <configuration>
+                        <!-- A build without a single integration test is a broken build. -->
+                        <failIfNoTests>true</failIfNoTests>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-dependency-plugin</artifactId>
                     <version>${maven-dependency-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven-resources-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
