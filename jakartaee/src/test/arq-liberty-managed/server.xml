@@ -32,18 +32,24 @@
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
 
     <!-- Data source
-         The tests declare the PostgreSQL data source with @DataSourceDefinition
-         (name = "java:app/MyDS"), the same annotation GlassFish and WildFly use.
-         Open Liberty loads that data source class from a server library, not from the
-         application archive (https://github.com/OpenLiberty/open-liberty/issues/15824).
-         The arq-liberty-managed profile copies the driver into the shared resource directory.
-         java:app is an application namespace, so the annotation binds java:app/MyDS and the
-         server does not declare a second data source under that name. -->
-    <library id="postgresqlJDBCLib" apiTypeVisibility="+third-party">
+         Open Liberty does not create a data source from @DataSourceDefinition. GlassFish and
+         WildFly still use that annotation (name = "java:app/MyDS", class
+         org.postgresql.xa.PGXADataSource). The jndiName below is that same lookup, so
+         @Resource(lookup = "java:app/MyDS") resolves here. A data source accepts one
+         properties element. The arq-liberty-managed profile copies the driver into the
+         shared resource directory. -->
+    <library id="postgresqlJDBCLib">
         <fileset dir="${shared.resource.dir}" includes="postgresql*.jar"/>
     </library>
 
-    <jdbcDriver id="postgresqlDriver" libraryRef="postgresqlJDBCLib"
-                javax.sql.XADataSource="org.postgresql.xa.PGXADataSource"/>
+    <dataSource id="MyDS" jndiName="java:app/MyDS" type="javax.sql.XADataSource">
+        <jdbcDriver libraryRef="postgresqlJDBCLib"
+                    javax.sql.XADataSource="org.postgresql.xa.PGXADataSource"/>
+        <properties.postgresql serverName="localhost"
+                                portNumber="5432"
+                                databaseName="testdb"
+                                user="testuser"
+                                password="testpassword"/>
+    </dataSource>
 
 </server>

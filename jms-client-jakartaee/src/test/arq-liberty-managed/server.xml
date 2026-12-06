@@ -29,14 +29,13 @@
     <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
 
     <!-- JMS
-         Same shape as the embedded messaging configuration in
-         hantsy/jakartaee11-starter-boilerplate. The physical queue name matches
-         @JMSDestinationDefinition.destinationName ("orders"). That annotation, which
-         GlassFish and WildFly also process, binds the queue at java:comp/jms/orders,
-         the name OrderService looks up.
-         A java:comp name is not a valid jndiName: Open Liberty creates
-         java:comp/DefaultJMSConnectionFactory when the connection factory id is
-         DefaultJMSConnectionFactory and jndiName is omitted. -->
+         Same embedded engine as hantsy/jakartaee11-starter-boilerplate. Open Liberty does
+         not create the destination from @JMSDestinationDefinition; GlassFish and WildFly do.
+         jmsQueue has no jndiNameLookup attribute. Its jndiName is the lookup name, and that
+         value is what an activation spec calls destinationLookup. OrderService looks the
+         queue up at java:comp/jms/orders, so that string is the jndiName. queueName is the
+         physical destination ("orders"). Omitting jndiName on a connection factory whose id
+         is DefaultJMSConnectionFactory registers java:comp/DefaultJMSConnectionFactory. -->
     <messagingEngine>
         <queue id="orders"/>
     </messagingEngine>
@@ -45,7 +44,7 @@
         <properties.wasJms/>
     </jmsConnectionFactory>
 
-    <jmsQueue id="orders" jndiName="jms/orders">
+    <jmsQueue id="orders" jndiName="java:comp/jms/orders">
         <properties.wasJms queueName="orders"/>
     </jmsQueue>
 
