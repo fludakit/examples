@@ -46,7 +46,7 @@ public class JdbcClientIT {
         WebArchive archive = ShrinkWrap.create(WebArchive.class, "test-jdbc-client.war")
                 .addAsLibraries(libs)
                 .addClasses(
-                        DataSourceProducer.class,
+                        DataSources.producer(),
                         Engineer.class,
                         EngineerService.class,
                         EngineerResource.class,

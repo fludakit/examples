@@ -33,7 +33,7 @@ public class JdbcClientInjectionIT {
                 .asFile();
         WebArchive archive = ShrinkWrap.create(WebArchive.class, "test-jdbcclient-injection.war")
                 .addAsLibraries(libs)
-                .addClasses(DataSourceProducer.class)
+                .addClasses(DataSources.producer())
                 .addAsWebInfResource(EmptyAsset.INSTANCE, "beans.xml");
         LOGGER.log(Level.INFO, "deployment archive: {0}", archive.toString(true));
         return archive;

@@ -13,7 +13,7 @@ import java.time.Duration;
  *
  * <p>Nothing here creates a client, a context or a connection. The Jakarta Messaging specification
  * makes a container-managed {@code JMSContext} injectable, and the server supplies one from
- * {@code java:comp/DefaultJMSConnectionFactory}; {@code fluda-jms-client-cdi} takes that context
+ * {@code java:comp/DefaultJMSConnectionFactory}; {@code fluda-jms-cdi} takes that context
  * first, before any connection factory or configured provider section. Credentials and session mode
  * therefore belong to the container, not to this application.</p>
  *

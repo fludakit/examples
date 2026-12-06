@@ -48,7 +48,7 @@ public class MailSenderIT {
                 .asFile();
         WebArchive archive = ShrinkWrap.create(WebArchive.class, "test-mail.war")
                 .addAsLibraries(libs)
-                .addClasses(MailSetup.class, MailService.class, MailSenderIT.class)
+                .addClasses(MailSetups.setup(), MailService.class, MailSenderIT.class)
                 .addAsWebInfResource(EmptyAsset.INSTANCE, "beans.xml");
         LOGGER.log(Level.INFO, "deployment archive: {0}", archive.toString(true));
         return archive;

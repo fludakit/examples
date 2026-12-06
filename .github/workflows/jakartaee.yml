@@ -77,3 +77,37 @@ jobs:
         run: mvn -B -ntp -pl jakartaee -Parq-wildfly-managed verify
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  liberty:
+    name: Jakarta EE (Open Liberty)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: testuser
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_DB: testdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U testuser"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+          server-id: "github-fludakit"
+      # unpacks Open Liberty and starts it through Arquillian (managed container)
+      - name: Run Open Liberty integration tests
+        run: mvn -B -ntp -pl jakartaee -Parq-liberty-managed verify
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

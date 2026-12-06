@@ -15,7 +15,7 @@ Runnable examples for the FluDa clients.
 | [`vanilla`](vanilla) | jar       | core, H2                    | The core `JdbcClient` with no CDI, backed by an in-memory H2 `DataSource`.                                                      |
 | [`javase`](javase)   | jar       | core/cdi, H2                | The core + CDI modules, bootstrapped with Weld SE from a `main()` method.                                                       |
 | [`servlet`](servlet) | war       | core/cdi, MariaDB           | The core + CDI modules in a Servlet container (Tomcat 11), with the `DataSource` provided via JNDI from `META-INF/context.xml`. |
-| [`jakartaee`](jakartaee) | war       | core/cdi/config, PostgreSQL | The core + CDI modules behind a JAX-RS resource on GlassFish / WildFly, backed by PostgreSQL.                                   |
+| [`jakartaee`](jakartaee) | war       | core/cdi/config, PostgreSQL | The core + CDI modules behind a JAX-RS resource on GlassFish / WildFly / Open Liberty, backed by PostgreSQL.                                   |
 | [`sql-init`](sql-init) | jar       | sql-init, H2, S3            | SQL migration initialization with custom version strategy and S3 resource resolver.                                             |
 | [`data`](data)       | jar       | data, H2                    | Annotation-driven repositories: CRUD, `@Find`/`@By`, cursored paging, and the `JdbcClient` escape hatch. No query-by-method-name. |
 | [`data-qbn`](data-qbn) | jar     | data + qbn, H2              | Finders derived from the method name (`Contains`, `Like`, offset paging) beside a hand-written `JdbcClient` query.             |
@@ -23,7 +23,7 @@ Runnable examples for the FluDa clients.
 | [`jms-client-vanilla`](jms-client-vanilla) | jar | jms core, Artemis     | The core `JmsClient` with no CDI, sending and receiving a serializable payload on ActiveMQ Artemis.                              |
 | [`jms-client-artemis`](jms-client-artemis) | jar | jms core/cdi/config, Artemis | CDI + MicroProfile Config in Java SE: the `fluda.jms.artemis.*` section builds the factory, the client is injected.       |
 | [`jms-client-qpid`](jms-client-qpid) | jar       | jms core/cdi/config, Qpid (AMQP 1.0) | The same application code over AMQP 1.0, configured with `fluda.jms.qpid.*` instead.                                  |
-| [`jms-client-jakartaee`](jms-client-jakartaee) | war | jms core/cdi, GlassFish / WildFly broker | The CDI-injected `JmsClient` on a Jakarta EE server: a container-managed `JMSContext`, a `@JMSDestinationDefinition` queue and an Arquillian test on GlassFish 8 / WildFly 42. |
+| [`jms-client-jakartaee`](jms-client-jakartaee) | war | jms core/cdi, GlassFish / WildFly broker | The CDI-injected `JmsClient` on a Jakarta EE server: a container-managed `JMSContext`, a `@JMSDestinationDefinition` queue and an Arquillian test on GlassFish 8 / WildFly 42 / Open Liberty. |
 
 The three `jms-client-*` examples need a running broker: the tests start one with Testcontainers
 (Docker required), and the `main()` classes default to `tcp://localhost:61616` (Artemis) or
@@ -78,6 +78,31 @@ cd jms-client
 ./mvnw -pl jms-client-jakartaee -Parq-glassfish-managed verify
 ./mvnw -pl jms-client-jakartaee -Parq-wildfly-managed verify
 ```
+
+## Open Liberty
+
+The `jakartaee`, `jms-client-jakartaee` and `mail-jakartaee` examples also run on Open Liberty with
+the `arq-liberty-managed` profile, which unpacks the runtime and starts it through Arquillian:
+
+```bash
+# requires PostgreSQL on localhost:5432
+./mvnw -pl jakartaee -Parq-liberty-managed verify
+
+./mvnw -pl jms-client-jakartaee -Parq-liberty-managed verify
+
+# requires an SMTP server on localhost:1025
+./mvnw -pl mail-jakartaee -Parq-liberty-managed verify
+```
+
+Open Liberty does not support the portable `@DataSourceDefinition` annotation for an application
+scoped data source, so the data source, the JMS queue and the mail session are declared in the
+server configuration instead: `src/test/arq-liberty-managed/server.xml` of each module. The test
+sources pick the matching producer through `DataSources.producer()` and `MailSetups.setup()`, so the
+GlassFish and WildFly profiles keep using the annotations.
+
+Run the profile with `clean` (`mvn clean verify -Parq-liberty-managed`): the managed container
+deploys into `target/wlp/usr/servers/defaultServer/dropins`, and a WAR left behind by an aborted run
+is deployed again by the next one.
 
 ## Run
 

@@ -16,10 +16,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * The Jakarta EE example inside a real container: the {@code @JMSDestinationDefinition} queue is
  * provisioned at deployment, the server's container-managed {@code JMSContext} is what
- * {@code fluda-jms-client-cdi} builds the client from, and the test gets that client's bean injected.
+ * {@code fluda-jms-cdi} builds the client from, and the test gets that client's bean injected.
  *
- * <p>Run it against GlassFish ({@code -Parq-glassfish-managed}) or WildFly
- * ({@code -Parq-wildfly-managed}); both profiles unpack a server and start it through Arquillian.</p>
+ * <p>Run it against GlassFish ({@code -Parq-glassfish-managed}), WildFly ({@code -Parq-wildfly-managed})
+ * or Open Liberty ({@code -Parq-liberty-managed}); every profile unpacks a server and starts it
+ * through Arquillian.</p>
  */
 @ArquillianTest
 public class OrderServiceIT {
@@ -30,8 +31,8 @@ public class OrderServiceIT {
     @Deployment
     public static WebArchive createDeployment() {
         var libs = Maven.resolver().loadPomFromFile("pom.xml")
-                .resolve("io.github.fludakit:fluda-jms-client-core",
-                        "io.github.fludakit:fluda-jms-client-cdi")
+                .resolve("io.github.fludakit:fluda-jms-core",
+                        "io.github.fludakit:fluda-jms-cdi")
                 .withTransitivity().asFile();
         return ShrinkWrap.create(WebArchive.class, "jms-client-it.war")
                 .addClasses(OrderService.class, Order.class, JmsResources.class)

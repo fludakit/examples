@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="Open Liberty server for the FluDa Jakarta EE example">
+
+    <!-- Enable features -->
+    <featureManager>
+        <feature>jakartaee-11.0</feature>
+        <!-- MicroProfile Config is not part of the Jakarta EE platform, but the
+             fluda-sql-init-config module reads its settings from MicroProfile Config. -->
+        <feature>io.openliberty.mpConfig-3.1</feature>
+        <!-- Shipped in the arquillian-liberty-support-jakarta feature archive: it lets the
+             Arquillian container deploy and undeploy the test archives. -->
+        <feature>usr:arquillian-support-jakarta-3.0</feature>
+    </featureManager>
+
+    <cdi emptyBeansXmlCDI3Compatibility="true"/>
+
+    <httpEndpoint id="defaultHttpEndpoint"
+                  httpPort="9080"
+                  httpsPort="9443" />
+
+    <!-- Automatically expand WAR files and EAR files -->
+    <applicationManager updateTrigger="mbean" autoExpand="true"/>
+
+    <!-- Security: the defaultOrb element of the jakartaee-11.0 profile needs a user registry
+         and a key store, without them the server refuses to start the applications. -->
+    <basicRegistry id="basic" realm="BasicRealm">
+        <!-- <user name="yourUserName" password="" /> -->
+    </basicRegistry>
+
+    <keyStore id="defaultKeyStore" password="changeit"/>
+
+    <ssl id="defaultSSLConfig" trustDefaultCerts="true" />
+
+    <!-- Data source
+         Open Liberty does not support the portable @DataSourceDefinition annotation for an
+         application scoped data source, the data source is declared here instead. The JDBC
+         driver is copied into the shared resource directory by the arq-liberty-managed profile,
+         the application looks the data source up as jdbc/MyDS, see LibertyDataSourceProducer. -->
+    <library id="postgresqlJDBCLib">
+        <fileset dir="${shared.resource.dir}" includes="postgresql*.jar"/>
+    </library>
+
+    <dataSource id="MyDS" jndiName="jdbc/MyDS">
+        <jdbcDriver libraryRef="postgresqlJDBCLib" className="org.postgresql.Driver"/>
+        <properties.postgresql serverName="localhost" portNumber="5432" databaseName="testdb"/>
+        <properties.postgresql user="testuser" password="testpassword"/>
+    </dataSource>
+
+</server>
