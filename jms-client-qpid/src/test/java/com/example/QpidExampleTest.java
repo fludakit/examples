@@ -34,7 +34,7 @@ class QpidExampleTest {
 
     @BeforeAll
     static void setUp() {
-        System.setProperty("fluda.jms.qpid.remote-url",
+        System.setProperty("fluda.jms.qpid.remote-uri",
                 "amqp://" + artemis.getHost() + ":" + artemis.getMappedPort(AMQP_PORT));
         System.setProperty("fluda.jms.qpid.username", artemis.getUser());
         System.setProperty("fluda.jms.qpid.password", artemis.getPassword());
@@ -48,7 +48,7 @@ class QpidExampleTest {
                 container.close();
             }
         } finally {
-            System.clearProperty("fluda.jms.qpid.remote-url");
+            System.clearProperty("fluda.jms.qpid.remote-uri");
             System.clearProperty("fluda.jms.qpid.username");
             System.clearProperty("fluda.jms.qpid.password");
         }
