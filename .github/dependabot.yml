@@ -10,6 +10,11 @@ updates:
     ignore:
       - dependency-name: "org.jboss.weld.se:weld-se-core"
       - dependency-name: "org.jboss.weld.servlet:weld-servlet-core"
+      # JavaFX is locked to 25.0.5.1 so it stays on the JDK 25 line.
+      - dependency-name: "org.openjfx:javafx-base"
+      - dependency-name: "org.openjfx:javafx-graphics"
+      - dependency-name: "org.openjfx:javafx-controls"
+      - dependency-name: "org.openjfx:javafx-fxml"
 
   - package-ecosystem: "github-actions"
     directory: "/"
