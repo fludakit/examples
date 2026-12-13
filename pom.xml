@@ -102,7 +102,7 @@
         <qpid-jms.version>2.11.0</qpid-jms.version>
 
         <!-- Servlet container and CDI -->
-        <tomcat.version>11.0.29</tomcat.version>
+        <tomcat.version>11.0.30</tomcat.version>
         <weld.version>6.0.3.Final</weld.version>
 
         <!-- Databases -->
