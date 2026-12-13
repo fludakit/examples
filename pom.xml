@@ -37,6 +37,7 @@
     <modules>
         <module>vanilla</module>
         <module>javase</module>
+        <module>fx</module>
         <module>servlet</module>
         <module>jakartaee</module>
         <module>sql-init</module>
@@ -61,6 +62,9 @@
         <fluda-mail.version>1.0.0-SNAPSHOT</fluda-mail.version>
         <fluda-data.version>1.0.0-SNAPSHOT</fluda-data.version>
         <fluda-jms.version>1.0.0-SNAPSHOT</fluda-jms.version>
+        <fluda-fx.version>1.0.0-SNAPSHOT</fluda-fx.version>
+        <javafx.version>23.0.2</javafx.version>
+        <javafx-maven-plugin.version>0.0.8</javafx-maven-plugin.version>
 
         <!-- Global Config -->
         <maven.compiler.release>21</maven.compiler.release>
@@ -146,6 +150,28 @@
                 <groupId>io.github.fludakit</groupId>
                 <artifactId>fluda-jdbc-cdi</artifactId>
                 <version>${fluda-jdbc.version}</version>
+            </dependency>
+
+            <!-- FluDa FX modules -->
+            <dependency>
+                <groupId>io.github.fludakit</groupId>
+                <artifactId>fluda-fx-core</artifactId>
+                <version>${fluda-fx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.fludakit</groupId>
+                <artifactId>fluda-fx-cdi</artifactId>
+                <version>${fluda-fx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-controls</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-fxml</artifactId>
+                <version>${javafx.version}</version>
             </dependency>
 
             <!-- FluDa JMS Client modules -->
