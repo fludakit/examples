@@ -6,11 +6,13 @@ on:
     paths:
       - 'fx/**'
       - '.github/workflows/fx.yml'
+      - 'pom.xml'
   pull_request:
     branches: [ main ]
     paths:
       - 'fx/**'
       - '.github/workflows/fx.yml'
+      - 'pom.xml'
   workflow_dispatch:
 
 jobs:
