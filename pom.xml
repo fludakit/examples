@@ -63,7 +63,7 @@
         <fluda-data.version>1.0.0-SNAPSHOT</fluda-data.version>
         <fluda-jms.version>1.0.0-SNAPSHOT</fluda-jms.version>
         <fluda-fx.version>1.0.0-SNAPSHOT</fluda-fx.version>
-        <!-- Locked at JavaFX 25.0.5.1. The fx example requires JDK 25. Dependabot ignores these artifacts. -->
+        <!-- JavaFX 25. The fx example requires JDK 25. Dependabot ignores versions from 26 up. -->
         <javafx.version>25.0.5.1</javafx.version>
         <javafx-maven-plugin.version>0.0.8</javafx-maven-plugin.version>
 
