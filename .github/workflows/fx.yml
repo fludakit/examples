@@ -1,0 +1,36 @@
+name: FX Example
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'fx/**'
+      - '.github/workflows/fx.yml'
+      - 'pom.xml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'fx/**'
+      - '.github/workflows/fx.yml'
+      - 'pom.xml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: FX (CDI FxWeaver, Weld SE)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: temurin
+          cache: maven
+          server-id: "github-fludakit"
+      - name: Build fx example
+        run: mvn -B -ntp -pl fx test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
