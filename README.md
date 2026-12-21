@@ -7,6 +7,7 @@ Runnable examples for the FluDa clients.
 - `vanilla`: [![Vanilla](https://github.com/fludakit/examples/actions/workflows/vanilla.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/vanilla.yml)
 - `javase`: [![Java SE](https://github.com/fludakit/examples/actions/workflows/javase.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/javase.yml)
 - `fx`: [![FX](https://github.com/fludakit/examples/actions/workflows/fx.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/fx.yml)
+- `fx-controlfx`: [![FX ControlFX](https://github.com/fludakit/examples/actions/workflows/fx-controlfx.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/fx-controlfx.yml)
 - `servlet`: [![Servlet](https://github.com/fludakit/examples/actions/workflows/servlet.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/servlet.yml)
 - `jakartaee`: [![GlassFish](https://github.com/fludakit/examples/actions/workflows/jakartaee-glassfish.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jakartaee-glassfish.yml) [![WildFly](https://github.com/fludakit/examples/actions/workflows/jakartaee-wildfly.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jakartaee-wildfly.yml) [![Open Liberty](https://github.com/fludakit/examples/actions/workflows/jakartaee-liberty.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/jakartaee-liberty.yml)
 - `sql-init`: [![SQL Init](https://github.com/fludakit/examples/actions/workflows/sql-init.yml/badge.svg)](https://github.com/fludakit/examples/actions/workflows/sql-init.yml)
@@ -26,6 +27,7 @@ Runnable examples for the FluDa clients.
 | [`vanilla`](vanilla) | jar | core, H2 | The core `JdbcClient` with no CDI, backed by an in-memory H2 `DataSource`. |
 | [`javase`](javase) | jar | core/cdi, H2 | Bootstrapped with Weld SE from a `main()` method. |
 | [`fx`](fx) | jar | fx cdi, Weld SE, JavaFX 25 | A JavaFX window whose FXML controller is a CDI bean created by FxWeaver. The Maven main class is `CdiApplication`. Requires JDK 25. See [`fx/README.md`](fx/README.md). |
+| [`fx-controlfx`](fx-controlfx) | jar | fx cdi, Weld SE, JavaFX 25, ControlFX | A name-and-email form. The FXML controller is a CDI bean. The Maven main class is `CdiApplication`. ControlFX `ValidationSupport` shows field errors and disables Save while the form is invalid. Requires JDK 25. See [`fx-controlfx/README.md`](fx-controlfx/README.md). |
 | [`servlet`](servlet) | war | core/cdi, MariaDB, Tomcat 11 | Runs in a Servlet container, with the `DataSource` provided via JNDI from `META-INF/context.xml`. |
 | [`jakartaee`](jakartaee) | war | core/cdi/config, PostgreSQL, GlassFish / WildFly / Open Liberty | The core and CDI modules behind a JAX-RS resource. |
 | [`sql-init`](sql-init) | jar | sql-init, H2, S3 | SQL migration initialization with a custom version strategy and an S3 resource resolver. |
@@ -46,11 +48,11 @@ running them from an IDE. The
 
 ## Prerequisites
 
-- JDK 21+ (the `fx` example requires JDK 25)
+- JDK 21+ (the `fx` and `fx-controlfx` examples require JDK 25)
 - Maven 3.9+ (or the included Maven wrapper `./mvnw`)
 - The `fluda-jdbc` library installed in your local Maven repository (JDBC examples)
 - The `fluda-jms-client` library installed in your local Maven repository (JMS examples)
-- The `fluda-fx` library installed in your local Maven repository (FX example)
+- The `fluda-fx` library installed in your local Maven repository (FX examples)
 
 Install the libraries first:
 
@@ -68,8 +70,7 @@ cd fx
 ./mvnw install -DskipTests
 ```
 
-The `fx` example launches `io.github.fludakit.fx.cdi.CdiApplication`. Tests do not import that class. Running the window needs the fx#8 snapshot until [pull request 8](https://github.com/fludakit/fx/pull/8) is published: check out `cursor/cdi-application-c418` and run `./mvnw clean install`. See [`fx/README.md`](fx/README.md).
-
+The `fx` and `fx-controlfx` examples launch `io.github.fludakit.fx.cdi.CdiApplication` from the published `fluda-fx-cdi` 1.0.0-SNAPSHOT. Tests do not import that class. See [`fx/README.md`](fx/README.md) and [`fx-controlfx/README.md`](fx-controlfx/README.md).
 
 ## Build and test
 
@@ -85,6 +86,12 @@ The `fx` example launches `io.github.fludakit.fx.cdi.CdiApplication`. Tests do n
 
 # fx window (JavaFX Maven plugin; a plain classpath `java` launch fails because JavaFX is missing)
 ./mvnw -pl fx javafx:run
+
+# fx-controlfx (JDK 25; no window; checks CDI injection of the FXML controller)
+./mvnw -pl fx-controlfx test
+
+# fx-controlfx window
+./mvnw -pl fx-controlfx javafx:run
 
 # servlet (requires MariaDB)
 ./mvnw -pl servlet -Parq-tomcat-embedded verify

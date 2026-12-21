@@ -4,7 +4,7 @@ A JavaFX window whose FXML controller is a CDI bean. FluDa FX CDI creates the co
 
 This example keeps Weld SE and the application's `META-INF/beans.xml`. The view is named in the `@StageReady` observer with `fxWeaver.loadView(HelloController.class)`. Controllers stay `@Dependent` `@FxmlView`, and the weaver stays `CdiFxWeaver`.
 
-Tests check controller injection and do not import `CdiApplication`, so they can run against the published `fluda-fx-cdi` snapshot. Running the window needs the `CdiApplication` class from [fludakit/fx pull request 8](https://github.com/fludakit/fx/pull/8) (branch `cursor/cdi-application-c418`) until that change is merged and published.
+Tests check controller injection and do not import `CdiApplication`, so they can run against the published `fluda-fx-cdi` snapshot. Running the window uses that same published snapshot, which includes `CdiApplication`.
 
 ## Requirements
 
@@ -12,14 +12,12 @@ Tests check controller injection and do not import `CdiApplication`, so they can
 - Maven 3.9+ (or the included Maven wrapper `./mvnw`)
 - `fluda-fx-core` and `fluda-fx-cdi` installed in the local Maven repository
 
-Until `CdiApplication` is on `main` or published, install from the pull request branch before running the window:
+Install the published FluDa FX snapshot:
 
 ```bash
 git clone https://github.com/fludakit/fx.git
 cd fx
-git fetch origin cursor/cdi-application-c418
-git checkout cursor/cdi-application-c418
-./mvnw clean install
+./mvnw install -DskipTests
 ```
 
 ## Run
