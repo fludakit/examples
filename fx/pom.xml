@@ -15,7 +15,7 @@
     <packaging>jar</packaging>
 
     <name>FluDa :: Examples :: FX</name>
-    <description>JavaFX example that boots Weld SE and loads an FXML controller through the CDI FxWeaver.</description>
+    <description>JavaFX example that launches CdiApplication and loads an FXML controller through the CDI FxWeaver.</description>
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
@@ -79,7 +79,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>${javafx-maven-plugin.version}</version>
                 <configuration>
-                    <mainClass>com.example.FxExample</mainClass>
+                    <mainClass>io.github.fludakit.fx.cdi.CdiApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
