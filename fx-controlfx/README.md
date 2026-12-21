@@ -8,14 +8,14 @@ Validation stays in the controller. This example does not wrap ControlFX in a Fl
 
 - JDK 25. JavaFX 25 does not run on an older JDK.
 - Maven 3.9+ (or the included Maven wrapper `./mvnw`)
-- `fluda-fx-core` and `fluda-fx-cdi` installed in the local Maven repository, including `io.github.fludakit.fx.cdi.CdiApplication`
+- `fluda-fx-core` and `fluda-fx-cdi` installed in the local Maven repository
 
-`CdiApplication` is on [fludakit/fx#8](https://github.com/fludakit/fx/pull/8) until that change is merged:
+Install the published FluDa FX snapshot, which includes `CdiApplication`:
 
 ```bash
-git clone --branch cursor/cdi-application-c418 https://github.com/fludakit/fx.git
+git clone https://github.com/fludakit/fx.git
 cd fx
-./mvnw clean install
+./mvnw install -DskipTests
 ```
 
 ## Run
@@ -26,7 +26,7 @@ From the examples repository root:
 # tests: no window; checks CDI injection of the FXML controller
 ./mvnw -pl fx-controlfx test
 
-# window
+# window. Use the JavaFX Maven plugin. A plain classpath `java` launch fails because JavaFX is missing.
 ./mvnw -pl fx-controlfx javafx:run
 ```
 

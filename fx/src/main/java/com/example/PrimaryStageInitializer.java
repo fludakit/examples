@@ -20,6 +20,5 @@ public class PrimaryStageInitializer {
         stage.setTitle("FluDa FX");
         Parent root = fxWeaver.loadView(HelloController.class);
         stage.setScene(new Scene(root, 420, 240));
-        stage.show();
     }
 }
