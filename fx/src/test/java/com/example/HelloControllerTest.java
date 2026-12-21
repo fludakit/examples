@@ -1,6 +1,5 @@
 package com.example;
 
-import io.github.fludakit.fx.cdi.CdiApplication;
 import io.github.fludakit.fx.cdi.CdiControllerFactory;
 import io.github.fludakit.fx.cdi.CdiFxWeaver;
 import io.github.fludakit.fx.cdi.FxWeaverProducer;
@@ -17,7 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Tests the FX example with Weld and the CDI FxWeaver.
@@ -48,11 +46,5 @@ class HelloControllerTest {
         assertEquals("Hello from FluDa FX", first.text());
         assertNotSame(first, second);
         assertSame(first.greeting(), second.greeting());
-    }
-
-    @Test
-    void mainClassIsCdiApplication() throws Exception {
-        assertTrue(javafx.application.Application.class.isAssignableFrom(CdiApplication.class));
-        assertNotNull(CdiApplication.class.getMethod("main", String[].class));
     }
 }

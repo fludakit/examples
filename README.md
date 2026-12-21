@@ -68,7 +68,7 @@ cd fx
 ./mvnw install -DskipTests
 ```
 
-The `fx` example launches `io.github.fludakit.fx.cdi.CdiApplication`. Until that class is on `main` or published, install FluDa FX from [pull request 8](https://github.com/fludakit/fx/pull/8) (`cursor/cdi-application-c418`) with `./mvnw clean install`. See [`fx/README.md`](fx/README.md).
+The `fx` example launches `io.github.fludakit.fx.cdi.CdiApplication`. Tests do not import that class. Running the window needs the fx#8 snapshot until [pull request 8](https://github.com/fludakit/fx/pull/8) is published: check out `cursor/cdi-application-c418` and run `./mvnw clean install`. See [`fx/README.md`](fx/README.md).
 
 
 ## Build and test
