@@ -8,12 +8,14 @@ Validation stays in the controller. This example does not wrap ControlFX in a Fl
 
 - JDK 25. JavaFX 25 does not run on an older JDK.
 - Maven 3.9+ (or the included Maven wrapper `./mvnw`)
-- `fluda-fx-core` and `fluda-fx-cdi` installed in the local Maven repository
+- `fluda-fx-core` and `fluda-fx-cdi` installed in the local Maven repository, including `io.github.fludakit.fx.cdi.CdiApplication`
+
+`CdiApplication` is on [fludakit/fx#8](https://github.com/fludakit/fx/pull/8) until that change is merged:
 
 ```bash
-git clone https://github.com/fludakit/fx.git
+git clone --branch cursor/cdi-application-c418 https://github.com/fludakit/fx.git
 cd fx
-./mvnw install -DskipTests
+./mvnw clean install
 ```
 
 ## Run
@@ -37,6 +39,8 @@ The window title is **FluDa FX ControlFX**.
 
 ## What to look at
 
-- `ControlFxExample` starts Weld in `init()`, fires the `Stage` with `@StageReady` in `start()`, and shuts Weld down in `stop()`.
+- The Maven main class is `io.github.fludakit.fx.cdi.CdiApplication`. It starts JavaFX, starts the CDI SE container, fires `@StageReady`, shows the stage once a scene is set, and closes the container in `stop()`.
+- Weld SE stays on the classpath, and this archive keeps `META-INF/beans.xml` so controllers and observers are discovered.
+- `PrimaryStageInitializer` observes `@StageReady` and loads the view with `fxWeaver.loadView(PersonController.class)`.
 - `PersonController` is `@Dependent` `@FxmlView` and injects `PersonService`.
 - `initialize()` creates `ValidationSupport`, calls `registerValidator` on the name and email fields, and binds Save to `invalidProperty()`. That work waits until FXML has assigned those fields.
