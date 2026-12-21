@@ -25,7 +25,7 @@ Runnable examples for the FluDa clients.
 |------|---------|-------------------|-------------|
 | [`vanilla`](vanilla) | jar | core, H2 | The core `JdbcClient` with no CDI, backed by an in-memory H2 `DataSource`. |
 | [`javase`](javase) | jar | core/cdi, H2 | Bootstrapped with Weld SE from a `main()` method. |
-| [`fx`](fx) | jar | fx cdi, Weld SE, JavaFX 25 | A JavaFX window whose FXML controller is a CDI bean created by FxWeaver. Requires JDK 25. |
+| [`fx`](fx) | jar | fx cdi, Weld SE, JavaFX 25 | A JavaFX window whose FXML controller is a CDI bean created by FxWeaver. The Maven main class is `CdiApplication`. Requires JDK 25. See [`fx/README.md`](fx/README.md). |
 | [`servlet`](servlet) | war | core/cdi, MariaDB, Tomcat 11 | Runs in a Servlet container, with the `DataSource` provided via JNDI from `META-INF/context.xml`. |
 | [`jakartaee`](jakartaee) | war | core/cdi/config, PostgreSQL, GlassFish / WildFly / Open Liberty | The core and CDI modules behind a JAX-RS resource. |
 | [`sql-init`](sql-init) | jar | sql-init, H2, S3 | SQL migration initialization with a custom version strategy and an S3 resource resolver. |
@@ -68,6 +68,9 @@ cd fx
 ./mvnw install -DskipTests
 ```
 
+The `fx` example launches `io.github.fludakit.fx.cdi.CdiApplication`. Tests do not import that class. Running the window needs the fx#8 snapshot until [pull request 8](https://github.com/fludakit/fx/pull/8) is published: check out `cursor/cdi-application-c418` and run `./mvnw clean install`. See [`fx/README.md`](fx/README.md).
+
+
 ## Build and test
 
 ```bash
@@ -80,7 +83,7 @@ cd fx
 # fx (JDK 25; no window; checks CDI injection of the FXML controller)
 ./mvnw -pl fx test
 
-# fx window
+# fx window (JavaFX Maven plugin; a plain classpath `java` launch fails because JavaFX is missing)
 ./mvnw -pl fx javafx:run
 
 # servlet (requires MariaDB)

@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  * Does not open a window: {@code getBean} checks injection without loading FXML.
  */
 @ExtendWith(WeldJunit5Extension.class)
-class FxExampleTest {
+class HelloControllerTest {
 
     @WeldSetup
     WeldInitiator setup = WeldInitiator
